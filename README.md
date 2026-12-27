@@ -1,61 +1,61 @@
-# AI 论文阅读助手
+# AI Paper Reading Assistant
 
-基于 RAG（检索增强生成）的论文问答工具。上传 AI 领域的论文 PDF，用自然语言提问，回答会附上原文页码，方便核对。
+A question-answering tool for research papers, built on RAG (Retrieval-Augmented Generation). Upload an AI paper as a PDF, ask questions in natural language, and get answers with page citations you can check.
 
-> 项目状态：开发中。下面的功能按计划列出，完成一项勾一项。
+> Status: in development. Planned features are listed below and will be checked off as they are completed.
 
-## 为什么做这个项目
+## Motivation
 
-AI 论文篇幅长、术语多，查找某个具体内容很费时间。直接问大模型，又难以确认答案是否真的来自这篇论文。本项目先从论文中检索相关段落，再让模型依据这些段落回答。
+AI papers are long and full of terminology, so finding a specific detail takes time. If you ask a large language model directly, it is hard to tell whether the answer really comes from the paper. This project first retrieves the relevant passages from the paper, then has the model answer based on them.
 
-## 功能
+## Features
 
-- [ ] 上传并解析 PDF 论文
-- [ ] 基于 MD5 避免同一文件重复入库
-- [ ] 针对论文内容提问
-- [ ] 回答附带文件名和页码
-- [ ] Streamlit 网页界面
+- [ ] Upload and parse PDF papers
+- [ ] Skip duplicate files using MD5
+- [ ] Ask questions about a paper
+- [ ] Show the file name and page number with each answer
+- [ ] Streamlit web interface
 
-## 工作流程
+## Workflow
 
-![项目流程图](flowchart.svg)
+![Project workflow](flowchart.svg)
 
-## 技术栈
+## Tech Stack
 
-| 部分 | 选用 |
+| Component | Choice |
 |---|---|
-| 语言 | Python 3.12 |
-| 框架 | LangChain |
-| 大模型 | 通义千问 |
-| 嵌入模型 | DashScope `text-embedding-v4` |
-| 向量库 | Chroma |
-| PDF 解析 | PyPDFLoader |
-| 界面 | Streamlit |
+| Language | Python 3.12 |
+| Framework | LangChain |
+| LLM | Qwen (Tongyi Qianwen) |
+| Embedding model | DashScope `text-embedding-v4` |
+| Vector store | Chroma |
+| PDF parsing | PyPDFLoader |
+| Interface | Streamlit |
 
-## 项目结构（计划）
+## Project Structure (planned)
 
 ```
-├── app.py              # 网页界面
-├── knowledge_base.py   # 解析、切分、入库
-├── rag.py              # 检索和回答
-├── config_data.py      # 参数配置
-└── requirements.txt    # 依赖列表
+├── app.py              # Web interface
+├── knowledge_base.py   # Parsing, splitting, indexing
+├── rag.py              # Retrieval and answering
+├── config_data.py      # Configuration
+└── requirements.txt    # Dependencies
 ```
 
-## 运行方法
+## Getting Started
 
-代码完成后按以下步骤运行。
+These steps will apply once the code is complete.
 
-1. 安装依赖：`pip install -r requirements.txt`
-2. 设置环境变量 `DASHSCOPE_API_KEY`（阿里云百炼的 API Key，不要写进代码）
-3. 启动：`python -m streamlit run app.py`
+1. Install dependencies: `pip install -r requirements.txt`
+2. Set the `DASHSCOPE_API_KEY` environment variable (your Alibaba Cloud Model Studio API key; never put it in the code)
+3. Run: `python -m streamlit run app.py`
 
-## 当前限制
+## Current Limitations
 
-- 第一版只处理文字，不解析图片、公式和表格。
-- 双栏排版的论文可能出现文字顺序错乱。
-- 不保存长期会话记忆。
+- The first version handles text only; images, formulas and tables are not parsed.
+- Text order may be wrong in two-column papers.
+- Conversation history is not saved long-term.
 
-## 效果评估（待补充）
+## Evaluation (to be added)
 
-准备一组测试问题，记录检索到的段落是否正确、回答是否与原文一致，并对比不同切分参数的结果。
+Prepare a set of test questions, record whether the retrieved passages are correct and whether the answers match the paper, and compare results across different chunking settings.
